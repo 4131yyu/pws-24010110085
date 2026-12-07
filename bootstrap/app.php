@@ -26,7 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (HttpExceptionInterface $e, Request $request){
             if ($request->is('api/*')) {
                 $message = match (true) {
-                    $e->getPreviews() instanceof ModelNotFoundException => "Data not found",
+                    $e->getPrevious() instanceof ModelNotFoundException => "Data not found",
                     $e instanceof NotFoundHttpException => "Endpoint not found",
                     default => $e->getMessage()
                 };
