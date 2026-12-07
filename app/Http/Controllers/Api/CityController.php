@@ -31,7 +31,9 @@ class CityController extends Controller
      */
     public function store(CityRequest $request)
     {
-        //
+        $city = city::create($request->validated());
+
+        return new CityResource($city);
     }
 
     /**
@@ -49,7 +51,9 @@ class CityController extends Controller
      */
     public function update(CityRequest $request, city $city)
     {
-        //
+        $city->update($request->validated());
+
+        return new CityResource($city);
     }
 
     /**
@@ -57,6 +61,8 @@ class CityController extends Controller
      */
     public function destroy(city $city)
     {
-        //
+        $city->delete();
+
+        return response()->noContent();
     }
 }
