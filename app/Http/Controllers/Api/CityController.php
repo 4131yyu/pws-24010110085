@@ -61,6 +61,8 @@ class CityController extends Controller
      */
     public function destroy(city $city)
     {
+        abort_if($city->districts()->exists(), 409, 'City still has districts.');
+
         $city->delete();
 
         return response()->noContent();
