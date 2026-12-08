@@ -11,7 +11,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-route::apiResource('province', ProvinceController::class);
+route::apiResource('provinces', ProvinceController::class);
 Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
 Route::apiResource('cities', CityController::class);
 Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
