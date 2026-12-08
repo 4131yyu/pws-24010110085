@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\DistrictRequest;
 use App\Http\Resources\DistrictResource;
 use App\Models\City;
 use App\Models\District;
@@ -29,9 +30,11 @@ class DistrictController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(DistrictRequest $request)
     {
-        //
+        $district = District::create($request->validated());
+
+        return new DistrictResource($district);
     }
 
     /**
@@ -47,9 +50,11 @@ class DistrictController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, District $district)
+    public function update(DistrictRequest $request, District $district)
     {
-        //
+        $district->update($request->validated());
+
+        return new DistrictResource($district);
     }
 
     /**
@@ -57,6 +62,8 @@ class DistrictController extends Controller
      */
     public function destroy(District $district)
     {
-        //
+        $district->delete();
+
+        return response()->noContent();
     }
 }
