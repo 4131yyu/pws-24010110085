@@ -37,6 +37,12 @@ class User extends Authenticatable
         return $this->getKey();
     }
 
+    // Klaim tambahan di payload token
+    public function getJWTCustomClaim(): array
+    {
+        return [];
+    }
+
     public function isAdmin():bool
     {
         return $this->role === 'admin';
