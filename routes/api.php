@@ -18,7 +18,7 @@ Route::prefix('auth')->group(function () {
     });
 });
 
-// Province: wajib login
+// Semua endpoint yang membutuhkan autentikasi: wajib login
 Route::middleware('auth:api')->group(function () {
     // Semua user yang login boleh membaca
     Route::apiResource('provinces', ProvinceController::class)
@@ -28,9 +28,10 @@ Route::middleware('auth:api')->group(function () {
     Route::apiResource('provinces', ProvinceController::class)
         ->except(['index', 'show'])
         ->middleware('can:manage-provinces');
+    
+    // City dan District
+    Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
+    Route::apiResource('cities', CityController::class);
+    Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
+    Route::apiResource('districts', DistrictController::class);
 });
-
-Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
-Route::apiResource('cities', CityController::class);
-Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
-Route::apiResource('districts', DistrictController::class);
