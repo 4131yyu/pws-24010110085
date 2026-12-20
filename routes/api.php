@@ -31,7 +31,20 @@ Route::middleware('auth:api')->group(function () {
     
     // City dan District
     Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
-    Route::apiResource('cities', CityController::class);
+    Route::apiResource('cities', CityController::class)
+        ->only(['index', 'show']);
+    Route::apiResource('cities', CityController::class)
+        ->except(['index', 'show'])
+        ->middleware('can:manage-regions');
+    Route::post('cities/{id}/restore', [CityController::class, 'restore'])
+        ->middleware('can:restore-regions');
+
     Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
-    Route::apiResource('districts', DistrictController::class);
+    Route::apiResource('districts', DistrictController::class)
+        ->only(['index', 'show']);
+    Route::apiResource('districts', DistrictController::class)
+        ->except(['index', 'show'])
+        ->middleware('can:manage-regions');
+    Route::post('districts/{id}/restore', [DistrictController::class, 'restore'])
+        ->middleware('can:restore-regions');
 });
