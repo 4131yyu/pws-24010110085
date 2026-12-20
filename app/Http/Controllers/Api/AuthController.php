@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\http\Requests\LoginRequest;
-use App\http\Resources\UserResource;
+use App\Http\Requests\LoginRequest;
+use App\Http\Resources\UserResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -15,8 +15,8 @@ class AuthController extends Controller
         $token = auth('api')->attempt($request->validated());
 
         // Pesan sama untuk email tidak terdaftar maupun password salah
-        if (!token) {
-            return response()->josn(['message' => 'Invalid credentials.'], 401);
+        if (! $token) {
+            return response()->json(['message' => 'Invalid credentials.'], 401);
         }
 
         return $this->tokenResponse($token);
