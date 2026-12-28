@@ -61,9 +61,14 @@ return [
             **Autentikasi:** login di `POST /auth/login`, lalu kirim token di header
             `Authorization: Bearer <access_token>`. Token berlaku 60 menit.
 
-            **Hak akses:** semua user yang login boleh membaca. Menambah, mengubah,
-            dan menghapus province hanya untuk admin. City dan district boleh dikelola
-            admin dan operator. Memulihkan city dan district yang terhapus hanya untuk admin.
+            **Hak akses:**
+
+            | Endpoint | user | operator | admin |
+            |---|---|---|---|
+            | GET semua endpoint wilayah | ✓ | ✓ | ✓ |
+            | POST, PUT, PATCH, DELETE province | - | - | ✓ |
+            | POST, PUT, PATCH, DELETE city dan district | - | ✓ | ✓ |
+            | POST restore city dan district | - | - | ✓ |
             MD,
     ],
 
