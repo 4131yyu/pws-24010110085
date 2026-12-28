@@ -7,6 +7,7 @@ use App\Http\Resources\ProvinceResource;
 use App\Models\Province;
 use App\Http\Requests\ProvinceRequest;
 use Dedoc\Scramble\Attributes\QueryParameter;
+use Dedoc\Scramble\Attributes\Response;
 
 class ProvinceController extends Controller
 {
@@ -43,7 +44,7 @@ class ProvinceController extends Controller
     /**
      * Ubah province
      * 
-     * Hanay untuk admin. Put wajib mengirim semua field, PATCH boleh sebagian.
+     * Hanya untuk admin. Put wajib mengirim semua field, PATCH boleh sebagian.
      */
     public function update(ProvinceRequest $request, Province $province)
     {
@@ -57,6 +58,7 @@ class ProvinceController extends Controller
      * Hanya untuk admin. Province yang masih punya city tidak bisa dihapus (409).
      * Data tidak benar-benar dihapus (soft delete).
      */
+    #[Response(409, 'Province masih punya city.', type: 'array{message: string}')]
     public function destroy(Province $province)
     {
         abort_if($province->cities()->exists(), 409, 'Province still has cities.');
