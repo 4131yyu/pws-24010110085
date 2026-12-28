@@ -5,9 +5,11 @@ namespace Database\Seeders;
 use App\Models\City;
 use App\Models\District;
 use Illuminate\Database\Seeder;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class DistrictSeeder extends Seeder
 {
+    use WithoutModelEvents;
     /**
      * Run the database seeds.
      */

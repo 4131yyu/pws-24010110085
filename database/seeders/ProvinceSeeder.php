@@ -8,6 +8,7 @@ use Illuminate\Database\Seeder;
 use App\Models\Province;
 class ProvinceSeeder extends Seeder
 {
+    use WithoutModelEvents;
     /**
      * Run the database seeds.
      */
