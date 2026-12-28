@@ -6,28 +6,34 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ProvinceResource;
 use App\Models\Province;
 use App\Http\Requests\ProvinceRequest;
+use Dedoc\Scramble\Attributes\QueryParameter;
 
 class ProvinceController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Daftar province
+     * 
+     * Mengembalikan province per halaman (10 data), diurutkan berdasarkan id.
      */
+    #[QueryParameter('page', description: 'Nomor halaman', type: 'int', default: 1)]
     public function index()
     {
         return ProvinceResource::collection(Province::orderBy('code')->paginate(10));
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Tambah province
+     * 
+     * Hanya untuk admin. Kode province harus unik.
      */
     public function store(ProvinceRequest $request)
     {
         $province = Province::create($request->validated());
-        return new ProvinceResource($province);
+        return (new ProvinceResource($province))->response()->setStatusCode(201);
     }
 
     /**
-     * Display the specified resource.
+     * Detail province
      */
     public function show(Province $province)
     {
@@ -35,7 +41,9 @@ class ProvinceController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Ubah province
+     * 
+     * Hanay untuk admin. Put wajib mengirim semua field, PATCH boleh sebagian.
      */
     public function update(ProvinceRequest $request, Province $province)
     {
@@ -44,7 +52,10 @@ class ProvinceController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Hapus province
+     * 
+     * Hanya untuk admin. Province yang masih punya city tidak bisa dihapus (409).
+     * Data tidak benar-benar dihapus (soft delete).
      */
     public function destroy(Province $province)
     {
