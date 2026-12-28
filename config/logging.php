@@ -80,6 +80,14 @@ return [
             'max_files' => env('LOG_API_DAYS', 30),
             'formatter' => Monolog\Formatter\JsonFormatter::class,
         ],
+        
+        'audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/audit.log'),
+            'level' => env('LOG_LEVEL', 'debug'),
+            'max_files' => env('LOG_API_DAYS', 90),
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+        ],
 
         'monthly' => [
             'driver' => 'monthly',
