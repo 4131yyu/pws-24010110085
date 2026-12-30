@@ -40,7 +40,7 @@ class ProvinceApiTest extends TestCase
         $this->actingAs($this->user, 'api')
             ->getJson('/api/provinces/999')
             ->assertNotFound()
-            ->assertJson(['message' => 'Data not found']);
+            ->assertJson(['message' => 'Data not found.']);
     }
 
     public function test_user_biasa_tidak_boleh_menambah_province(): void
