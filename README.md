@@ -86,3 +86,21 @@ Ditolak (409), provinsinya sudah dihapus:
     "message": "Province is deleted." 
 }
 ```
+
+## Tugas 4: Audit Log, Dokumentasi, dan Pengujian
+
+### Audit Log
+Perubahan data province, city, dan district dicatat di `storage/logs/audit-YYYY-MM-DD.log`
+(channel `audit`, format JSON, disimpan 90 hari). Pesan log berbentuk `<entitas>.<aksi>`,
+misalnya `city.updated`, dengan `user_id`, `id`, dan `changes` (nilai lama dan baru).
+Request yang ditolak (401, 403, 404, 409, 422) dan seeder tidak menulis audit log.
+
+Contoh satu baris `city.updated` dari komputer saya:
+
+```json
+{"message":"city.updated","context":{"user_id":2,"id":7,"changes":{"name":{"old":"Kota Uji Kecamatan","new":"City Uji PATCH"}}},"level":200,"level_name":"INFO","channel":"local","datetime":"2026-12-28T09:56:28.055538+00:00","extra":{"request_id":"917c2ab1-723a-48b1-a88f-43fde2c0b8fc"}}
+```
+
+Hasil `php artisan test` di komputer saya:
+
+![Hasil php artisan test](docs/test-hijau.png)
